@@ -2,14 +2,187 @@
 // todo: add proper logging methods / framework
 import { add, endOfWeek, format, startOfWeek } from 'date-fns'
 import fs from 'fs'
-import querystring from 'node:querystring'
 const config = JSON.parse(fs.readFileSync('./data/calendar-config.json'))
-const url = 'https://datalake-prod2018.rbfa.be/graphql'
+const url = 'https://www.voetbalvlaanderen.be/graphql'
 
 const headers = new Headers()
 
 headers.append('Content-Type', 'application/json')
 headers.append('Origin', 'https://www.voetbalvlaanderen.be')
+
+// Query texts as used by voetbalvlaanderen.be. The full query is sent with
+// every request: the endpoint's persisted-query cache can't be relied upon.
+const TEAM_CALENDAR_QUERY = `
+query GetTeamCalendar ($teamId: ID!, $language: Language!, $sortByDate: SortDirection) {
+  teamCalendar(teamId: $teamId, language: $language, sortByDate: $sortByDate) {
+    id
+    startTime
+    homeTeam {
+      id
+      name
+      clubId
+      logo
+      __typename
+    }
+    awayTeam {
+      id
+      name
+      clubId
+      logo
+      __typename
+    }
+    outcome {
+      status
+      homeTeamGoals
+      homeTeamPenaltiesScored
+      awayTeamGoals
+      awayTeamPenaltiesScored
+      subscript
+      __typename
+    }
+    series {
+      id
+      name
+      __typename
+    }
+    officials {
+      lastName
+      firstName
+      status
+      personAssigned
+      __typename
+    }
+    showScore
+    state
+    startDateTimeInThePassed
+    ageGroup
+    channel
+    __typename
+  }
+}
+`
+
+const SERIES_AND_RANKINGS_QUERY = `
+query getSeriesAndRankingsQuery($teamId: ID!, $language: Language!) {
+  teamSeriesAndRankings(teamId: $teamId, language: $language) {
+    series {
+      name
+      serieId
+      __typename
+    }
+    rankings {
+      id
+      name
+      visibility {
+        showRanking
+        showFairplay
+        __typename
+      }
+      rankings {
+        type
+        teams {
+          teamId
+          name
+          position
+          clubId
+          logo
+          points
+          matchesPlayed
+          matchesWon
+          matchesLost
+          matchesDrawn
+          goalsFor
+          goalsAgainst
+          goalDifference
+          fairplayPercentage
+          __typename
+        }
+        __typename
+      }
+      __typename
+    }
+    __typename
+  }
+}
+`
+
+const CLUB_MATCHES_ASSIGNATIONS_QUERY = `
+query clubMatchesAssignations($clubId: ID!, $language: Language!, $startDate: String!, $endDate: String!, $hasLocation: Boolean!) {
+  clubMatchesAssignations(clubId: $clubId, language: $language, startDate: $startDate, endDate: $endDate, hasLocation: $hasLocation) {
+    id
+    state
+    title
+    series {
+      id
+      __typename
+    }
+    startTime
+    homeTeam {
+      name
+      clubId
+      id
+      logo
+      __typename
+    }
+    awayTeam {
+      name
+      clubId
+      id
+      logo
+      __typename
+    }
+    officials {
+      firstName
+      lastName
+      status
+      personAssigned
+      __typename
+    }
+    province
+    outcome {
+      status
+      homeTeamGoals
+      homeTeamPenaltiesScored
+      awayTeamGoals
+      awayTeamPenaltiesScored
+      subscript
+      __typename
+    }
+    location {
+      pitchCode
+      synthetic
+      address
+      postalCode
+      city
+      __typename
+    }
+    showScore
+    startDateTimeInThePassed
+    ageGroup
+    __typename
+  }
+}
+`
+
+async function queryVV(operationName, query, variables) {
+  console.log('querying', operationName, variables)
+  const resp = await fetch(url, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ operationName, query, variables }),
+  })
+  const data = await resp.json()
+  if (data.errors) {
+    console.error(
+      'VV Error response for',
+      operationName,
+      variables,
+      data.errors
+    )
+    throw new Error('VV Error response')
+  }
+  return data.data
+}
 
 const vvResponse = {
   teamCalendar: {},
@@ -37,96 +210,31 @@ for (const team of config) {
     throw new Error('No vvie')
   }
 
-  const params = {
-    operationName: 'GetTeamCalendar',
-    variables: JSON.stringify({
-      teamId: team.vvId,
-      language: 'nl',
-      sortByDate: 'asc',
-    }),
-    extensions: JSON.stringify({
-      persistedQuery: {
-        version: 1,
-        sha256Hash:
-          '3f0441e6723b9852b4f0cff2c872f4aa674c5de2d23589efc70c7a4ffb7f6383',
-      },
-    }),
-  }
-  const queryParams = querystring.stringify(params)
-  const fetchUrl = `${url}?${queryParams}`
-  console.log('fetchUrl', fetchUrl)
-
-  const resp = await fetch(fetchUrl, { method: 'GET', headers })
-  const data = await resp.json()
-  if (data.errors) {
-    console.error('VV Error response', data.errors)
-    throw new Error('VV Error response')
-  }
-  console.log('resp', data)
-  vvResponse.teamCalendar[`${team.vvId}`] = sortById(data.data.teamCalendar)
+  const data = await queryVV('GetTeamCalendar', TEAM_CALENDAR_QUERY, {
+    teamId: team.vvId,
+    language: 'nl',
+    sortByDate: 'asc',
+  })
+  vvResponse.teamCalendar[`${team.vvId}`] = sortById(data.teamCalendar)
 }
 
 for (const team of config) {
   console.log('team.vvId', team.vvId)
 
-  const params = {
-    operationName: 'getSeriesAndRankingsQuery',
-    variables: JSON.stringify({
-      teamId: team.vvId,
-      language: 'nl',
-      sortByDate: 'asc',
-    }),
-    extensions: JSON.stringify({
-      persistedQuery: {
-        version: 1,
-        sha256Hash:
-          'ace90f0250b37a504282e27289c62ea6a3f444ef8821f663bd1faa8e3689e358',
-      },
-    }),
-  }
-  const queryParams = querystring.stringify(params)
-  const fetchUrl = `${url}?${queryParams}`
-  console.log('fetchUrl', fetchUrl)
-  const resp = await fetch(fetchUrl, { method: 'GET', headers })
-  const data = await resp.json()
-  // console.log('resp', data)
-  if (data.errors) {
-    console.error('VV Error response for ', fetchUrl, data.errors)
-    throw new Error('VV Error response')
-  }
-  vvResponse.teamSeriesAndRankings[`${team.vvId}`] =
-    data.data.teamSeriesAndRankings
+  const data = await queryVV(
+    'getSeriesAndRankingsQuery',
+    SERIES_AND_RANKINGS_QUERY,
+    { teamId: team.vvId, language: 'nl' }
+  )
+  vvResponse.teamSeriesAndRankings[`${team.vvId}`] = data.teamSeriesAndRankings
 }
 
-const params = {
-  operationName: 'clubMatchesAssignations',
-  variables: JSON.stringify({
-    clubId,
-    language: 'nl',
-    startDate,
-    endDate,
-    hasLocation: true,
-  }),
-  extensions: JSON.stringify({
-    persistedQuery: {
-      version: 1,
-      sha256Hash:
-        'eeeb92967d0b593c29f321f717ab2d81179bad5e1efce80a963a7d1ef4fabb41',
-    },
-  }),
-}
-const queryParams = querystring.stringify(params)
-const fetchUrl = `${url}?${queryParams}`
-console.log('fetchUrl', fetchUrl)
-const resp = await fetch(fetchUrl, { method: 'GET', headers })
-const data = await resp.json()
-console.log('resp', data)
-if (data.errors) {
-  console.error('VV Error response for ', fetchUrl, data.errors)
-  throw new Error('VV Error response')
-}
-
-vvResponse.clubMatchesAssignations = sortById(data.data.clubMatchesAssignations)
+const data = await queryVV(
+  'clubMatchesAssignations',
+  CLUB_MATCHES_ASSIGNATIONS_QUERY,
+  { clubId, language: 'nl', startDate, endDate, hasLocation: true }
+)
+vvResponse.clubMatchesAssignations = sortById(data.clubMatchesAssignations)
 
 fs.writeFileSync('./data/vv-responses.json', JSON.stringify(vvResponse))
 
