@@ -2342,10 +2342,10 @@
         "officials": [
           {
             "__typename": "MatchDetailOfficial",
-            "firstName": "Theo",
-            "lastName": "Vanmeert",
-            "personAssigned": true,
-            "status": null
+            "firstName": null,
+            "lastName": null,
+            "personAssigned": false,
+            "status": "Nog aan te duiden"
           }
         ],
         "outcome": {
@@ -2965,8 +2965,8 @@
           "awayTeamPenaltiesScored": null,
           "homeTeamGoals": null,
           "homeTeamPenaltiesScored": null,
-          "status": "planned",
-          "subscript": null
+          "status": "forfeit",
+          "subscript": "Algemeen niet-opkomen"
         },
         "series": {
           "__typename": "MatchSeries",
@@ -2976,7 +2976,7 @@
         "showScore": true,
         "startDateTimeInThePassed": false,
         "startTime": "2027-03-13T18:00:00",
-        "state": "planned"
+        "state": "generalForfeit"
       },
       {
         "__typename": "MatchDetail",
@@ -10785,7 +10785,7 @@
         },
         "showScore": false,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-01-16T09:00:00",
+        "startTime": "2027-01-16T15:00:00",
         "state": "planned"
       },
       {
@@ -11996,7 +11996,7 @@
         },
         "showScore": false,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-02-13T12:45:00",
+        "startTime": "2027-02-13T09:00:00",
         "state": "planned"
       },
       {
@@ -25080,8 +25080,8 @@
           "awayTeamPenaltiesScored": null,
           "homeTeamGoals": null,
           "homeTeamPenaltiesScored": null,
-          "status": "planned",
-          "subscript": null
+          "status": "forfeit",
+          "subscript": "Algemeen niet-opkomen"
         },
         "series": {
           "__typename": "MatchSeries",
@@ -25091,7 +25091,7 @@
         "showScore": true,
         "startDateTimeInThePassed": false,
         "startTime": "2027-01-09T14:30:00",
-        "state": "planned"
+        "state": "generalForfeit"
       },
       {
         "__typename": "MatchDetail",
@@ -25409,8 +25409,8 @@
           "awayTeamPenaltiesScored": null,
           "homeTeamGoals": null,
           "homeTeamPenaltiesScored": null,
-          "status": "planned",
-          "subscript": null
+          "status": "forfeit",
+          "subscript": "Algemeen niet-opkomen"
         },
         "series": {
           "__typename": "MatchSeries",
@@ -25420,7 +25420,7 @@
         "showScore": true,
         "startDateTimeInThePassed": false,
         "startTime": "2027-03-06T12:00:00",
-        "state": "planned"
+        "state": "generalForfeit"
       },
       {
         "__typename": "MatchDetail",
@@ -26925,7 +26925,7 @@
         },
         "showScore": true,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-03-20T17:00:00",
+        "startTime": "2027-03-20T12:00:00",
         "state": "planned"
       },
       {
@@ -28436,7 +28436,7 @@
           "clubId": "2202",
           "id": "383688",
           "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/06461.jpg",
-          "name": "K.VV Duffel 1"
+          "name": "K.VV Duffel A 1"
         },
         "id": "7660874",
         "officials": [],
@@ -28701,7 +28701,7 @@
           "clubId": "2202",
           "id": "383688",
           "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/06461.jpg",
-          "name": "K.VV Duffel 1"
+          "name": "K.VV Duffel A 1"
         },
         "channel": "voetbalvlaanderen",
         "homeTeam": {
@@ -38001,7 +38001,7 @@
         },
         "showScore": false,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-02-13T10:00:00",
+        "startTime": "2027-02-13T13:00:00",
         "state": "planned"
       },
       {
