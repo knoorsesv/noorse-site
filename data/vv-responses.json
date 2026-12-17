@@ -1159,7 +1159,7 @@
         },
         "showScore": true,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-01-16T17:30:00",
+        "startTime": "2027-01-16T18:00:00",
         "state": "planned"
       },
       {
@@ -5393,10 +5393,10 @@
         "officials": [
           {
             "__typename": "MatchDetailOfficial",
-            "firstName": null,
-            "lastName": null,
-            "personAssigned": false,
-            "status": "Nog aan te duiden"
+            "firstName": "Herman",
+            "lastName": "Van Den Bogaert",
+            "personAssigned": true,
+            "status": null
           }
         ],
         "outcome": {
@@ -20593,7 +20593,7 @@
         },
         "showScore": false,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-01-09T12:00:00",
+        "startTime": "2027-01-09T15:30:00",
         "state": "planned"
       },
       {
@@ -21726,7 +21726,7 @@
         },
         "showScore": false,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-01-09T15:30:00",
+        "startTime": "2027-01-09T12:00:00",
         "state": "planned"
       },
       {
@@ -23457,7 +23457,7 @@
         },
         "showScore": true,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-04-11T09:00:00",
+        "startTime": "2027-04-11T12:15:00",
         "state": "planned"
       },
       {
@@ -25325,7 +25325,7 @@
         },
         "showScore": true,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-02-20T14:30:00",
+        "startTime": "2027-02-19T20:00:00",
         "state": "planned"
       },
       {
@@ -28149,7 +28149,7 @@
         },
         "showScore": true,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-03-19T20:00:00",
+        "startTime": "2027-03-20T12:00:00",
         "state": "planned"
       },
       {
@@ -29049,6 +29049,45 @@
         "ageGroup": "Wu9",
         "awayTeam": {
           "__typename": "MatchDetailTeam",
+          "clubId": "2202",
+          "id": "388133",
+          "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/06461.jpg",
+          "name": "K.VV Duffel B 1"
+        },
+        "channel": "voetbalvlaanderen",
+        "homeTeam": {
+          "__typename": "MatchDetailTeam",
+          "clubId": "8179",
+          "id": "385334",
+          "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/61017.jpg",
+          "name": "SV Noorse 1"
+        },
+        "id": "7800797",
+        "officials": [],
+        "outcome": {
+          "__typename": "MatchDetailOutcome",
+          "awayTeamGoals": null,
+          "awayTeamPenaltiesScored": null,
+          "homeTeamGoals": null,
+          "homeTeamPenaltiesScored": null,
+          "status": "planned",
+          "subscript": null
+        },
+        "series": {
+          "__typename": "MatchSeries",
+          "id": "CHP_135502",
+          "name": "2-Meisjes U9 reeks B"
+        },
+        "showScore": false,
+        "startDateTimeInThePassed": false,
+        "startTime": "2027-02-14T09:00:00",
+        "state": "planned"
+      },
+      {
+        "__typename": "MatchDetail",
+        "ageGroup": "Wu9",
+        "awayTeam": {
+          "__typename": "MatchDetailTeam",
           "clubId": "1491",
           "id": "387857",
           "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/02948.jpg",
@@ -29213,6 +29252,45 @@
         "channel": "voetbalvlaanderen",
         "homeTeam": {
           "__typename": "MatchDetailTeam",
+          "clubId": "2202",
+          "id": "388133",
+          "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/06461.jpg",
+          "name": "K.VV Duffel B 1"
+        },
+        "id": "7800810",
+        "officials": [],
+        "outcome": {
+          "__typename": "MatchDetailOutcome",
+          "awayTeamGoals": null,
+          "awayTeamPenaltiesScored": null,
+          "homeTeamGoals": null,
+          "homeTeamPenaltiesScored": null,
+          "status": "planned",
+          "subscript": null
+        },
+        "series": {
+          "__typename": "MatchSeries",
+          "id": "CHP_135502",
+          "name": "2-Meisjes U9 reeks B"
+        },
+        "showScore": false,
+        "startDateTimeInThePassed": false,
+        "startTime": "2027-03-20T11:15:00",
+        "state": "planned"
+      },
+      {
+        "__typename": "MatchDetail",
+        "ageGroup": "Wu9",
+        "awayTeam": {
+          "__typename": "MatchDetailTeam",
+          "clubId": "8179",
+          "id": "385334",
+          "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/61017.jpg",
+          "name": "SV Noorse 1"
+        },
+        "channel": "voetbalvlaanderen",
+        "homeTeam": {
+          "__typename": "MatchDetailTeam",
           "clubId": "1491",
           "id": "387857",
           "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/02948.jpg",
@@ -29354,6 +29432,45 @@
         "showScore": false,
         "startDateTimeInThePassed": false,
         "startTime": "2027-04-24T09:15:00",
+        "state": "planned"
+      },
+      {
+        "__typename": "MatchDetail",
+        "ageGroup": "Wu9",
+        "awayTeam": {
+          "__typename": "MatchDetailTeam",
+          "clubId": "2202",
+          "id": "388133",
+          "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/06461.jpg",
+          "name": "K.VV Duffel B 1"
+        },
+        "channel": "voetbalvlaanderen",
+        "homeTeam": {
+          "__typename": "MatchDetailTeam",
+          "clubId": "8179",
+          "id": "385334",
+          "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/61017.jpg",
+          "name": "SV Noorse 1"
+        },
+        "id": "7800827",
+        "officials": [],
+        "outcome": {
+          "__typename": "MatchDetailOutcome",
+          "awayTeamGoals": null,
+          "awayTeamPenaltiesScored": null,
+          "homeTeamGoals": null,
+          "homeTeamPenaltiesScored": null,
+          "status": "planned",
+          "subscript": null
+        },
+        "series": {
+          "__typename": "MatchSeries",
+          "id": "CHP_135502",
+          "name": "2-Meisjes U9 reeks B"
+        },
+        "showScore": false,
+        "startDateTimeInThePassed": false,
+        "startTime": "2027-02-07T09:00:00",
         "state": "planned"
       }
     ],
@@ -30057,7 +30174,7 @@
         },
         "showScore": false,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-01-23T09:15:00",
+        "startTime": "2027-01-22T18:45:00",
         "state": "planned"
       },
       {
@@ -30447,7 +30564,7 @@
         },
         "showScore": false,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-04-17T09:15:00",
+        "startTime": "2027-04-16T18:45:00",
         "state": "planned"
       },
       {
@@ -31307,7 +31424,7 @@
         },
         "showScore": false,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-02-21T11:30:00",
+        "startTime": "2027-02-21T09:00:00",
         "state": "planned"
       },
       {
@@ -32284,7 +32401,7 @@
         },
         "showScore": false,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-01-23T09:45:00",
+        "startTime": "2027-01-23T10:15:00",
         "state": "planned"
       },
       {
@@ -32674,7 +32791,7 @@
         },
         "showScore": false,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-04-17T12:30:00",
+        "startTime": "2027-04-16T19:30:00",
         "state": "planned"
       },
       {
@@ -33690,7 +33807,7 @@
         },
         "showScore": false,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-04-10T12:30:00",
+        "startTime": "2027-04-09T18:45:00",
         "state": "planned"
       },
       {
@@ -37211,7 +37328,7 @@
         },
         "showScore": true,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-04-24T15:30:00",
+        "startTime": "2027-04-24T18:30:00",
         "state": "planned"
       },
       {
@@ -45369,14 +45486,14 @@
                 {
                   "__typename": "RankingTeam",
                   "clubId": "996",
-                  "fairplayPercentage": 98,
+                  "fairplayPercentage": 99,
                   "goalDifference": null,
                   "goalsAgainst": null,
                   "goalsFor": null,
                   "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/00043.jpg",
                   "matchesDrawn": null,
                   "matchesLost": null,
-                  "matchesPlayed": 13,
+                  "matchesPlayed": 14,
                   "matchesWon": null,
                   "name": "R. Cappellen FC",
                   "points": null,
@@ -45403,14 +45520,14 @@
                 {
                   "__typename": "RankingTeam",
                   "clubId": "8309",
-                  "fairplayPercentage": 86,
+                  "fairplayPercentage": 87,
                   "goalDifference": null,
                   "goalsAgainst": null,
                   "goalsFor": null,
                   "logo": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/img/logos/clubs/61066.jpg",
                   "matchesDrawn": null,
                   "matchesLost": null,
-                  "matchesPlayed": 12,
+                  "matchesPlayed": 13,
                   "matchesWon": null,
                   "name": "SV Groenendaal",
                   "points": null,
