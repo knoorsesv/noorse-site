@@ -4050,7 +4050,7 @@
         },
         "showScore": true,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-01-23T14:30:00",
+        "startTime": "2027-01-23T15:00:00",
         "state": "planned"
       },
       {
@@ -5393,10 +5393,10 @@
         "officials": [
           {
             "__typename": "MatchDetailOfficial",
-            "firstName": "Herman",
-            "lastName": "Van Den Bogaert",
-            "personAssigned": true,
-            "status": null
+            "firstName": null,
+            "lastName": null,
+            "personAssigned": false,
+            "status": "Nog aan te duiden"
           }
         ],
         "outcome": {
@@ -5415,7 +5415,7 @@
         },
         "showScore": true,
         "startDateTimeInThePassed": false,
-        "startTime": "2026-12-31T20:00:00",
+        "startTime": "2027-03-26T20:00:00",
         "state": "planned"
       },
       {
@@ -5603,7 +5603,7 @@
         },
         "showScore": true,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-01-30T14:30:00",
+        "startTime": "2027-01-30T15:00:00",
         "state": "planned"
       },
       {
@@ -10931,8 +10931,8 @@
           "awayTeamPenaltiesScored": null,
           "homeTeamGoals": null,
           "homeTeamPenaltiesScored": null,
-          "status": "planned",
-          "subscript": null
+          "status": "forfeit",
+          "subscript": "Algemeen niet-opkomen"
         },
         "series": {
           "__typename": "MatchSeries",
@@ -10942,7 +10942,7 @@
         "showScore": false,
         "startDateTimeInThePassed": false,
         "startTime": "2027-02-20T09:00:00",
-        "state": "planned"
+        "state": "generalForfeit"
       },
       {
         "__typename": "MatchDetail",
@@ -11204,8 +11204,8 @@
           "awayTeamPenaltiesScored": null,
           "homeTeamGoals": null,
           "homeTeamPenaltiesScored": null,
-          "status": "planned",
-          "subscript": null
+          "status": "forfeit",
+          "subscript": "Algemeen niet-opkomen"
         },
         "series": {
           "__typename": "MatchSeries",
@@ -11215,7 +11215,7 @@
         "showScore": false,
         "startDateTimeInThePassed": false,
         "startTime": "2027-04-17T11:15:00",
-        "state": "planned"
+        "state": "generalForfeit"
       },
       {
         "__typename": "MatchDetail",
@@ -27914,7 +27914,7 @@
         },
         "showScore": true,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-01-29T20:00:00",
+        "startTime": "2027-01-30T12:00:00",
         "state": "planned"
       },
       {
@@ -28102,7 +28102,7 @@
         },
         "showScore": true,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-03-12T20:00:00",
+        "startTime": "2027-03-13T15:00:00",
         "state": "planned"
       },
       {
@@ -28963,7 +28963,7 @@
         },
         "showScore": false,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-01-17T09:00:00",
+        "startTime": "2027-01-17T11:00:00",
         "state": "planned"
       },
       {
@@ -29353,7 +29353,7 @@
         },
         "showScore": false,
         "startDateTimeInThePassed": false,
-        "startTime": "2027-04-11T09:00:00",
+        "startTime": "2027-04-11T11:00:00",
         "state": "planned"
       },
       {
